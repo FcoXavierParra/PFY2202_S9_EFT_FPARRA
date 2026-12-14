@@ -1,0 +1,31 @@
+# Esquema de la API GraphQL simulada (MSW). Operaciones que usa la aplicación: Generos y LibrosPorGenero.
+
+type Query {
+  # Géneros disponibles para el filtro de /libros
+  generos: [Genero!]!
+  # Libros de un género con copias prestadas y disponibles. limite nunca supera 10 (regla de negocio).
+  libros(genero: ID!, limite: Int = 10): [Libro!]!
+}
+
+type Genero {
+  id: ID!
+  nombre: String!
+}
+
+type Libro {
+  id: ID!
+  titulo: String!
+  autor: String!
+  isbn: String!
+  genero: ID!
+  copias: Int!
+  copiasPrestadas: Int!
+  copiasDisponibles: Int!
+  # Usuarios con una copia de este libro en préstamo (sin devolver)
+  usuariosConPrestamo: [Usuario!]!
+}
+
+type Usuario {
+  id: ID!
+  nombre: String!
+}

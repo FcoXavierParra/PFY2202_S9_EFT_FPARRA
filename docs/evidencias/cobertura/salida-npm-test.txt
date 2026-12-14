@@ -1,0 +1,62 @@
+--------------------------|---------|----------|---------|---------|-------------------
+File                      | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s 
+--------------------------|---------|----------|---------|---------|-------------------
+All files                 |   98.46 |    92.74 |   98.33 |   98.91 |                   
+ src                      |       0 |      100 |       0 |       0 |                   
+  App.jsx                 |       0 |      100 |       0 |       0 | 5                 
+ src/api                  |   96.96 |    94.28 |   96.29 |   97.61 |                   
+  cache.js                |     100 |      100 |     100 |     100 |                   
+  cliente.js              |    92.1 |    90.47 |      90 |   93.33 | 31-32             
+ src/api/graphql          |     100 |      100 |     100 |     100 |                   
+  apolloClient.js         |     100 |      100 |     100 |     100 |                   
+  consultas.js            |     100 |      100 |     100 |     100 |                   
+  errores.js              |     100 |      100 |     100 |     100 |                   
+ src/api/rest             |     100 |      100 |     100 |     100 |                   
+  biblioteca.js           |     100 |      100 |     100 |     100 |                   
+ src/components           |     100 |      100 |     100 |     100 |                   
+  AvisoAlmacenamiento.jsx |     100 |      100 |     100 |     100 |                   
+  EstadoCarga.jsx         |     100 |      100 |     100 |     100 |                   
+  MensajeError.jsx        |     100 |      100 |     100 |     100 |                   
+  PanelPruebas.jsx        |     100 |      100 |     100 |     100 |                   
+  PantallaFalloMock.jsx   |     100 |      100 |     100 |     100 |                   
+  TarjetaLibro.jsx        |     100 |      100 |     100 |     100 |                   
+ src/components/ui        |     100 |      100 |     100 |     100 |                   
+  Aviso.jsx               |     100 |      100 |     100 |     100 |                   
+  Boton.jsx               |     100 |      100 |     100 |     100 |                   
+ src/hooks                |     100 |      100 |     100 |     100 |                   
+  useConsulta.js          |     100 |      100 |     100 |     100 |                   
+ src/layouts              |     100 |      100 |     100 |     100 |                   
+  Layout.jsx              |     100 |      100 |     100 |     100 |                   
+ src/mocks                |   98.36 |       88 |     100 |     100 |                   
+  datos.js                |     100 |      100 |     100 |     100 |                   
+  falla.js                |     100 |    77.77 |     100 |     100 | 8,11              
+  graphql.js              |     100 |      100 |     100 |     100 |                   
+  handlers.js             |   92.85 |    83.33 |     100 |     100 | 18                
+  simulacion.js           |     100 |      100 |     100 |     100 |                   
+ src/pages                |     100 |    83.92 |     100 |     100 |                   
+  Libros.jsx              |     100 |    94.44 |     100 |     100 | 66                
+  NoEncontrado.jsx        |     100 |      100 |     100 |     100 |                   
+  UsuarioDetalle.jsx      |     100 |       85 |     100 |     100 | 27-28,55          
+  Usuarios.jsx            |     100 |    72.22 |     100 |     100 | 22-24             
+ src/routes               |     100 |      100 |     100 |     100 |                   
+  AppRoutes.jsx           |     100 |      100 |     100 |     100 |                   
+ src/store                |     100 |      100 |     100 |     100 |                   
+  filtrosSlice.js         |     100 |      100 |     100 |     100 |                   
+  index.js                |     100 |      100 |     100 |     100 |                   
+  seleccionSlice.js       |     100 |      100 |     100 |     100 |                   
+ src/utils                |     100 |      100 |     100 |     100 |                   
+  prestamos.js            |     100 |      100 |     100 |     100 |                   
+--------------------------|---------|----------|---------|---------|-------------------
+
+=============================== Coverage summary ===============================
+Statements   : 98.46% ( 320/325 )
+Branches     : 92.74% ( 179/193 )
+Functions    : 98.33% ( 118/120 )
+Lines        : 98.91% ( 273/276 )
+================================================================================
+
+Test Suites: 19 passed, 19 total
+Tests:       114 passed, 114 total
+Snapshots:   0 total
+Time:        20.331 s, estimated 36 s
+Ran all test suites.

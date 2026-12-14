@@ -1,0 +1,115 @@
+import React from "react";
+import { render, screen, within } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import { MemoryRouter, Route, Routes, useLocation } from "react-router";
+import { Provider } from "react-redux";
+import { ApolloProvider } from "@apollo/client/react";
+import { crearStore } from "../../store";
+import AppRoutes from "../../routes/AppRoutes";
+import { clienteGraphQL } from "../../api/graphql/apolloClient";
+
+// Navegación y filtros de la biblioteca: menú, filtro por género (URL + Redux), ficha de usuario
+function UbicacionActual() {
+  const { pathname, search } = useLocation();
+  return <p data-testid="ubicacion">{pathname + search}</p>;
+}
+
+const renderizar = (ruta, tienda = crearStore()) =>
+  render(
+    <Provider store={tienda}>
+      <ApolloProvider client={clienteGraphQL}>
+        <MemoryRouter initialEntries={[ruta]}>
+          <AppRoutes />
+          <Routes>
+            <Route path="*" element={<UbicacionActual />} />
+          </Routes>
+        </MemoryRouter>
+      </ApolloProvider>
+    </Provider>
+  );
+
+describe("navegación de la biblioteca", () => {
+  it("la entrada directa redirige al listado de libros, sin login", async () => {
+    renderizar("/");
+    expect(await screen.findByRole("heading", { name: "Libros por género" })).toBeInTheDocument();
+    expect(screen.getByTestId("ubicacion")).toHaveTextContent("/libros");
+  });
+
+  it("el menú lleva a usuarios y permite volver a libros", async () => {
+    const user = userEvent.setup();
+    renderizar("/libros");
+    await screen.findByRole("heading", { name: "Libros por género" });
+
+    const menu = screen.getByRole("navigation", { name: "Navegación principal" });
+    await user.click(within(menu).getByRole("link", { name: "Usuarios" }));
+    expect(await screen.findByRole("heading", { name: "Usuarios" })).toBeInTheDocument();
+
+    await user.click(within(menu).getByRole("link", { name: "Libros" }));
+    expect(await screen.findByRole("heading", { name: "Libros por género" })).toBeInTheDocument();
+  });
+
+  it("una ruta inexistente muestra la página de no encontrado", async () => {
+    renderizar("/ruta-que-no-existe");
+    expect(await screen.findByRole("heading", { level: 2 })).toBeInTheDocument();
+  });
+});
+
+describe("filtro por género", () => {
+  it("muestra máximo 10 libros del género novela (son 12 en el mock)", async () => {
+    renderizar("/libros?genero=novela");
+    const lista = await screen.findAllByRole("article");
+    expect(lista).toHaveLength(10);
+    expect(screen.getByText("Mostrando 10 libros de Novela.")).toBeInTheDocument();
+  });
+
+  it("al cambiar el género se actualiza la URL, el listado y el estado Redux", async () => {
+    const user = userEvent.setup();
+    const tienda = crearStore();
+    renderizar("/libros?genero=novela", tienda);
+    await screen.findAllByRole("article");
+
+    await user.selectOptions(screen.getByLabelText("Género"), "ciencia");
+
+    expect(await screen.findByRole("heading", { name: "Cosmos" })).toBeInTheDocument();
+    expect(screen.getAllByRole("article")).toHaveLength(3);
+    expect(screen.getByTestId("ubicacion")).toHaveTextContent("?genero=ciencia");
+    expect(tienda.getState().filtros.genero).toBe("ciencia");
+  });
+
+  it("un género en la URL tiene prioridad sobre el guardado en Redux", async () => {
+    const tienda = crearStore();
+    tienda.dispatch({ type: "filtros/elegirGenero", payload: "ciencia" });
+    renderizar("/libros?genero=historia", tienda);
+    expect(await screen.findByRole("heading", { name: "Sapiens" })).toBeInTheDocument();
+  });
+
+  it("muestra las copias disponibles y quién tiene una copia prestada", async () => {
+    renderizar("/libros?genero=novela");
+    const cien = (await screen.findByRole("heading", { name: "Cien años de soledad" })).closest("article");
+    expect(within(cien).getByText("Disponibles").nextSibling).toHaveTextContent("1");
+    expect(within(cien).getByText("Matías Soto")).toBeInTheDocument();
+    expect(within(cien).getByText("Diego Fuentes")).toBeInTheDocument();
+  });
+});
+
+describe("usuarios y préstamos", () => {
+  it("la lista de usuarios lleva a la ficha con sus préstamos y guarda la selección", async () => {
+    const user = userEvent.setup();
+    const tienda = crearStore();
+    renderizar("/usuarios", tienda);
+
+    await user.click(await screen.findByRole("link", { name: /Camila Rojas/ }));
+
+    expect(await screen.findByRole("heading", { name: "Camila Rojas" })).toBeInTheDocument();
+    const tabla = screen.getByRole("table");
+    expect(within(tabla).getByText("Cien años de soledad")).toBeInTheDocument();
+    expect(within(tabla).getByText("En préstamo")).toBeInTheDocument();
+    expect(tienda.getState().seleccion.usuarioId).toBe("u1");
+  });
+
+  it("un usuario sin préstamos muestra un mensaje, sin tabla", async () => {
+    renderizar("/usuarios/u7");
+    expect(await screen.findByRole("heading", { name: "Lucía Herrera" })).toBeInTheDocument();
+    expect(screen.getByText("Este usuario no tiene préstamos registrados.")).toBeInTheDocument();
+  });
+});
