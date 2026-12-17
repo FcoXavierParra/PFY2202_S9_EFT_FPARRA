@@ -52,4 +52,5 @@ export const prestamos = [
   { id: "p08", usuarioId: "u5", libroId: "n10", fechaPrestamo: "2026-12-08", fechaDevolucion: null },
   { id: "p09", usuarioId: "u5", libroId: "c03", fechaPrestamo: "2026-11-25", fechaDevolucion: null },
   { id: "p10", usuarioId: "u6", libroId: "h01", fechaPrestamo: "2026-12-09", fechaDevolucion: null },
+  { id: "p11", usuarioId: "u3", libroId: "n06", fechaPrestamo: "2026-12-10", fechaDevolucion: null }, // Ficciones sin copias disponibles
 ];

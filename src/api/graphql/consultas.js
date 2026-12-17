@@ -12,8 +12,8 @@ export const GENEROS = gql`
 `;
 
 export const LIBROS_POR_GENERO = gql`
-  query LibrosPorGenero($genero: ID!, $limite: Int) {
-    libros(genero: $genero, limite: $limite) {
+  query LibrosPorGenero($genero: ID!, $limite: Int, $soloDisponibles: Boolean) {
+    libros(genero: $genero, limite: $limite, soloDisponibles: $soloDisponibles) {
       id
       titulo
       autor

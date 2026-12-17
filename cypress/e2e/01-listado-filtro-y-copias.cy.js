@@ -1,18 +1,29 @@
-// Flujos F1 a F4 (ver README): entrada directa, filtro por género con límite de 10, filtro en la URL y copias visibles.
+// Flujos F1 a F4 (ver README): página de inicio, filtro por género con límite de 10 y solo disponibles,
+// filtro en la URL y copias visibles.
 
-describe("Listado de libros, filtro y copias", () => {
-  it("F1: la entrada directa lleva al listado de libros, sin login", () => {
+describe("Inicio, listado de libros, filtros y copias", () => {
+  it("F1: la entrada directa muestra la página de inicio, sin login, y lleva a los libros", () => {
     cy.visitarConEscenario("/");
+    cy.location("pathname").should("eq", "/");
+    cy.contains("h2", "Lecturas para Todos").should("be.visible");
+    cy.screenshot("F1-pagina-de-inicio");
+
+    cy.contains("a", "Libros por género").click();
     cy.location("pathname").should("eq", "/libros");
     cy.contains("h2", "Libros por género").should("be.visible");
-    cy.screenshot("F1-entrada-directa");
   });
 
-  it("F2: el filtro por género muestra como máximo 10 libros", () => {
+  it("F2: el filtro por género muestra como máximo 10 libros, y solo disponibles descarta los sin copias", () => {
     cy.visitarConEscenario("/libros?genero=novela");
     cy.get("article").should("have.length", 10);
     cy.contains("Mostrando 10 libros de Novela.").should("be.visible");
+    cy.contains("h3", "Ficciones").should("be.visible");
     cy.screenshot("F2-filtro-novela-maximo-10");
+
+    cy.get("#filtro-disponibles").check();
+    cy.contains("Mostrando 10 libros de Novela con copias disponibles.").should("be.visible");
+    cy.contains("h3", "Ficciones").should("not.exist");
+    cy.screenshot("F2b-solo-disponibles");
   });
 
   it("F3: cambiar el género actualiza el listado y la URL, y se mantiene al recargar", () => {

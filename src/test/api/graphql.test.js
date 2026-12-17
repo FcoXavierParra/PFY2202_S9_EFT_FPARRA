@@ -56,3 +56,21 @@ describe("API GraphQL de la biblioteca", () => {
     await expect(libros("novela", 10)).rejects.toThrow("Falla de prueba");
   });
 });
+
+describe("filtro de solo disponibles", () => {
+  it("sin el filtro, un libro sin copias disponibles sigue en el listado", async () => {
+    const { data } = await libros("novela", 10);
+    expect(data.libros.find((l) => l.id === "n06")).toMatchObject({ copiasDisponibles: 0 });
+  });
+
+  it("con el filtro, se descartan los libros sin copias y el límite se aplica después", async () => {
+    const { data } = await clienteGraphQL.query({
+      query: LIBROS_POR_GENERO,
+      variables: { genero: "novela", limite: 10, soloDisponibles: true },
+      fetchPolicy: "no-cache",
+    });
+    expect(data.libros.map((l) => l.id)).not.toContain("n06");
+    expect(data.libros).toHaveLength(10);
+    expect(data.libros.every((l) => l.copiasDisponibles > 0)).toBe(true);
+  });
+});

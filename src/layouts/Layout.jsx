@@ -12,11 +12,14 @@ function Layout() {
     <div className="min-h-screen bg-gray-100 pb-10 text-gray-800">
       <header className="bg-marca text-white shadow">
         <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-3 px-4 py-4">
-          <Link to="/libros" className="leading-tight">
+          <Link to="/" className="leading-tight">
             <h1 className="text-xl font-bold sm:text-2xl">📚 Lecturas para Todos</h1>
             <p className="text-sm opacity-90">Consulta los libros disponibles y los préstamos de cada usuario</p>
           </Link>
           <nav aria-label="Navegación principal" className="flex gap-1">
+            <NavLink to="/" end className={claseEnlace}>
+              Inicio
+            </NavLink>
             <NavLink to="/libros" className={claseEnlace}>
               Libros
             </NavLink>

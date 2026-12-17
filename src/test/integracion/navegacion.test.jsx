@@ -2,6 +2,8 @@ import React from "react";
 import { render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { MemoryRouter, Route, Routes, useLocation } from "react-router";
+import { graphql, HttpResponse } from "msw";
+import { servidor } from "../setup";
 import { Provider } from "react-redux";
 import { ApolloProvider } from "@apollo/client/react";
 import { crearStore } from "../../store";
@@ -29,9 +31,14 @@ const renderizar = (ruta, tienda = crearStore()) =>
   );
 
 describe("navegación de la biblioteca", () => {
-  it("la entrada directa redirige al listado de libros, sin login", async () => {
+  it("la entrada directa muestra la página de inicio, sin login, con accesos a las secciones", async () => {
+    const user = userEvent.setup();
     renderizar("/");
-    expect(await screen.findByRole("heading", { name: "Libros por género" })).toBeInTheDocument();
+    expect(await screen.findByRole("heading", { level: 2, name: "Lecturas para Todos" })).toBeInTheDocument();
+    expect(screen.getByTestId("ubicacion")).toHaveTextContent(/^\/$/);
+
+    await user.click(screen.getByRole("link", { name: /Libros por género/ }));
+    expect(await screen.findByRole("heading", { level: 2, name: "Libros por género" })).toBeInTheDocument();
     expect(screen.getByTestId("ubicacion")).toHaveTextContent("/libros");
   });
 
@@ -74,6 +81,31 @@ describe("filtro por género", () => {
     expect(screen.getAllByRole("article")).toHaveLength(3);
     expect(screen.getByTestId("ubicacion")).toHaveTextContent("?genero=ciencia");
     expect(tienda.getState().filtros.genero).toBe("ciencia");
+  });
+
+  it("solo disponibles oculta los libros sin copias y el límite se aplica sobre los disponibles", async () => {
+    const user = userEvent.setup();
+    const tienda = crearStore();
+    renderizar("/libros?genero=novela", tienda);
+    expect(await screen.findByRole("heading", { name: "Ficciones" })).toBeInTheDocument();
+    expect(screen.getAllByRole("article")).toHaveLength(10);
+
+    await user.click(screen.getByLabelText("Solo con copias disponibles"));
+
+    expect(await screen.findByText("Mostrando 10 libros de Novela con copias disponibles.")).toBeInTheDocument();
+    expect(screen.queryByRole("heading", { name: "Ficciones" })).not.toBeInTheDocument();
+    expect(screen.getAllByRole("article")).toHaveLength(10);
+    expect(tienda.getState().filtros.soloDisponibles).toBe(true);
+  });
+
+  it("un género sin libros disponibles muestra un mensaje específico", async () => {
+    const user = userEvent.setup();
+    servidor.use(
+      graphql.query("LibrosPorGenero", () => HttpResponse.json({ data: { libros: [] } }))
+    );
+    renderizar("/libros?genero=historia");
+    await user.click(screen.getByLabelText("Solo con copias disponibles"));
+    expect(await screen.findByText("No hay libros con copias disponibles en el género Historia.")).toBeInTheDocument();
   });
 
   it("un género en la URL tiene prioridad sobre el guardado en Redux", async () => {

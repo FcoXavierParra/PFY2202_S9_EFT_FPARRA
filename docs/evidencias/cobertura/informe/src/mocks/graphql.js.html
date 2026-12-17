@@ -25,28 +25,28 @@
             <div class='fl pad1y space-right2'>
                 <span class="strong">100% </span>
                 <span class="quiet">Statements</span>
-                <span class='fraction'>17/17</span>
+                <span class='fraction'>18/18</span>
             </div>
         
             
             <div class='fl pad1y space-right2'>
                 <span class="strong">100% </span>
                 <span class="quiet">Branches</span>
-                <span class='fraction'>6/6</span>
+                <span class='fraction'>9/9</span>
             </div>
         
             
             <div class='fl pad1y space-right2'>
                 <span class="strong">100% </span>
                 <span class="quiet">Functions</span>
-                <span class='fraction'>7/7</span>
+                <span class='fraction'>8/8</span>
             </div>
         
             
             <div class='fl pad1y space-right2'>
                 <span class="strong">100% </span>
                 <span class="quiet">Lines</span>
-                <span class='fraction'>14/14</span>
+                <span class='fraction'>16/16</span>
             </div>
         
             
@@ -105,7 +105,13 @@
 <a name='L40'></a><a href='#L40'>40</a>
 <a name='L41'></a><a href='#L41'>41</a>
 <a name='L42'></a><a href='#L42'>42</a>
-<a name='L43'></a><a href='#L43'>43</a></td><td class="line-coverage quiet"><span class="cline-any cline-neutral">&nbsp;</span>
+<a name='L43'></a><a href='#L43'>43</a>
+<a name='L44'></a><a href='#L44'>44</a>
+<a name='L45'></a><a href='#L45'>45</a>
+<a name='L46'></a><a href='#L46'>46</a>
+<a name='L47'></a><a href='#L47'>47</a>
+<a name='L48'></a><a href='#L48'>48</a></td><td class="line-coverage quiet"><span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
@@ -120,31 +126,35 @@
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-yes">19x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">11x</span>
-<span class="cline-any cline-yes">11x</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">8x</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">24x</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">16x</span>
-<span class="cline-any cline-yes">16x</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">13x</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-yes">13x</span>
 <span class="cline-any cline-yes">13x</span>
-<span class="cline-any cline-yes">221x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">105x</span>
+<span class="cline-any cline-yes">10x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">13x</span>
-<span class="cline-any cline-yes">105x</span>
+<span class="cline-any cline-yes">30x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">20x</span>
+<span class="cline-any cline-yes">20x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">17x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">17x</span>
+<span class="cline-any cline-yes">17x</span>
+<span class="cline-any cline-yes">289x</span>
+<span class="cline-any cline-yes">173x</span>
+<span class="cline-any cline-yes">173x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">145x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">84x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">17x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span></td><td class="text"><pre class="prettyprint lang-js">import { graphql, HttpResponse } from "msw";
@@ -155,9 +165,10 @@ import { LIMITE_LIBROS_POR_GENERO, resumenLibro } from "../utils/prestamos";
 // API GraphQL simulada con MSW. Responde a las operaciones enviadas por POST /graphql.
 // El esquema completo está en schema.graphql.
 //
-//   query Generos                           Géneros disponibles para el filtro
-//   query LibrosPorGenero($genero, $limite) Libros del género (máximo 10) con copias y usuarios en préstamo
+//   query Generos                                                  Géneros disponibles para el filtro
+//   query LibrosPorGenero($genero, $limite, $soloDisponibles)      Libros del género (máximo 10) con copias y usuarios en préstamo
 //
+// El filtro de disponibilidad se aplica antes del límite: con "solo disponibles" se listan hasta 10 libros con copias.
 // Un género inexistente responde HTTP 200 con una lista vacía; no es un error de la API.
 &nbsp;
 export const handlersGraphql = [
@@ -176,17 +187,21 @@ export const handlersGraphql = [
     const falla = await simularEscenario();
     if (falla) return falla;
 &nbsp;
-    const { genero } = variables;
+    const { genero, soloDisponibles = false } = variables;
     // El límite nunca supera LIMITE_LIBROS_POR_GENERO, aunque el cliente pida más
     const limite = Math.min(variables.limite ?? LIMITE_LIBROS_POR_GENERO, LIMITE_LIBROS_POR_GENERO);
     const resultado = libros
       .filter((l) =&gt; l.genero === genero)
+      .map((libro) =&gt; resumenLibro(libro, prestamos, usuarios))
+      .filter((l) =&gt; !soloDisponibles || l.copiasDisponibles &gt; 0)
       .slice(0, limite)
-      .map((libro) =&gt; ({ __typename: "Libro", ...resumenLibro(libro, prestamos, usuarios) }));
+      .map((l) =&gt; ({
+        __typename: "Libro",
+        ...l,
+        usuariosConPrestamo: l.usuariosConPrestamo.map((u) =&gt; ({ __typename: "Usuario", ...u })),
+      }));
 &nbsp;
-    return HttpResponse.json({
-      data: { libros: resultado.map((l) =&gt; ({ ...l, usuariosConPrestamo: l.usuariosConPrestamo.map((u) =&gt; ({ __typename: "Usuario", ...u })) })) },
-    });
+    return HttpResponse.json({ data: { libros: resultado } });
   }),
 ];
 &nbsp;</pre></td></tr></table></pre>
@@ -196,7 +211,7 @@ export const handlersGraphql = [
             <div class='footer quiet pad2 space-top1 center small'>
                 Code coverage generated by
                 <a href="https://istanbul.js.org/" target="_blank" rel="noopener noreferrer">istanbul</a>
-                at 2026-12-14T14:33:23.879Z
+                at 2026-12-17T15:31:19.225Z
             </div>
         <script src="../../prettify.js"></script>
         <script>

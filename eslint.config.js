@@ -7,7 +7,7 @@ import reactHooks from "eslint-plugin-react-hooks";
 const noUnusedVars = ["error", { argsIgnorePattern: "^_", varsIgnorePattern: "^_", ignoreRestSiblings: true }];
 
 export default [
-  { ignores: ["dist", "coverage", "public", "node_modules"] },
+  { ignores: ["dist", "coverage", "public", "node_modules", "docs/evidencias"] },
 
   // Código de la aplicación (React en el navegador)
   {

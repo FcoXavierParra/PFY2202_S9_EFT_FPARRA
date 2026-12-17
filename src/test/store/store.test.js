@@ -1,8 +1,8 @@
 import { crearStore } from "../../store";
-import { elegirGenero } from "../../store/filtrosSlice";
+import { elegirGenero, fijarSoloDisponibles } from "../../store/filtrosSlice";
 import { elegirUsuario, limpiarSeleccion } from "../../store/seleccionSlice";
 
-// Estado de interfaz en Redux: filtro de género y usuario seleccionado
+// Estado de interfaz en Redux: filtros de /libros y usuario seleccionado
 describe("filtro de género", () => {
   it("empieza en el primer género de la lista", () => {
     expect(crearStore().getState().filtros.genero).toBe("novela");
@@ -18,6 +18,20 @@ describe("filtro de género", () => {
     const tienda = crearStore();
     tienda.dispatch(elegirGenero("poesia"));
     expect(tienda.getState().filtros.genero).toBe("novela");
+  });
+});
+
+describe("filtro de solo disponibles", () => {
+  it("empieza desactivado", () => {
+    expect(crearStore().getState().filtros.soloDisponibles).toBe(false);
+  });
+
+  it("se activa y se desactiva sin afectar el género", () => {
+    const tienda = crearStore();
+    tienda.dispatch(fijarSoloDisponibles(true));
+    expect(tienda.getState().filtros).toEqual({ genero: "novela", soloDisponibles: true });
+    tienda.dispatch(fijarSoloDisponibles(false));
+    expect(tienda.getState().filtros.soloDisponibles).toBe(false);
   });
 });
 

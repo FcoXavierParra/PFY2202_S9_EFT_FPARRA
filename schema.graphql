@@ -4,7 +4,8 @@ type Query {
   # Géneros disponibles para el filtro de /libros
   generos: [Genero!]!
   # Libros de un género con copias prestadas y disponibles. limite nunca supera 10 (regla de negocio).
-  libros(genero: ID!, limite: Int = 10): [Libro!]!
+  # soloDisponibles descarta los libros sin copias disponibles antes de aplicar el límite.
+  libros(genero: ID!, limite: Int = 10, soloDisponibles: Boolean = false): [Libro!]!
 }
 
 type Genero {
