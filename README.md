@@ -2,7 +2,7 @@
 
 Aplicación de biblioteca para consultar los libros por género (con copias prestadas y disponibles) y los préstamos de cada usuario. Frontend en React con datos simulados (mock) por REST y GraphQL. Sin login y solo lectura.
 
-**Sitio publicado:** se publicará en GitHub Pages con el primer despliegue de `deploy.yml` (enlace pendiente de verificar).
+**Sitio publicado:** https://fcoxavierparra.github.io/PFY2202_S9_EFT_FPARRA/
 **Video de presentación:** [pendiente, enlace de Kaltura]
 
 ## Tecnologías
@@ -53,6 +53,7 @@ Cobertura E2E: **8 de 8 flujos (100 %)**, por encima del 50 % pedido.
 Evidencias:
 - Salida de Jest: [docs/evidencias/cobertura/salida-npm-test.txt](docs/evidencias/cobertura/salida-npm-test.txt)
 - Informe de cobertura: [docs/evidencias/cobertura/informe/index.html](docs/evidencias/cobertura/informe/index.html)
+- Resumen de ejecución de Cypress: [docs/evidencias/e2e/salida-cypress.txt](docs/evidencias/e2e/salida-cypress.txt)
 - Capturas de los flujos E2E: [docs/evidencias/e2e/](docs/evidencias/e2e/)
 
 ## Cómo ejecutarlo
