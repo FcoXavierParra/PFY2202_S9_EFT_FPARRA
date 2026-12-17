@@ -66,7 +66,7 @@ describe("filtro por género", () => {
     renderizar("/libros?genero=novela");
     const lista = await screen.findAllByRole("article");
     expect(lista).toHaveLength(10);
-    expect(screen.getByText("Mostrando 10 libros de Novela.")).toBeInTheDocument();
+    expect(screen.getByText("Mostrando 10 de 12 libros de Novela.")).toBeInTheDocument();
   });
 
   it("al cambiar el género se actualiza la URL, el listado y el estado Redux", async () => {
@@ -94,7 +94,7 @@ describe("filtro por género", () => {
 
     // La lista nueva llega por GraphQL después del clic: se espera a que reemplace a la anterior
     await waitFor(() => expect(screen.queryByRole("heading", { name: "Ficciones" })).not.toBeInTheDocument());
-    expect(await screen.findByText("Mostrando 10 libros de Novela con copias disponibles.")).toBeInTheDocument();
+    expect(await screen.findByText("Mostrando 10 de 11 libros de Novela con copias disponibles.")).toBeInTheDocument();
     expect(screen.getAllByRole("article")).toHaveLength(10);
     expect(tienda.getState().filtros.soloDisponibles).toBe(true);
   });
@@ -107,6 +107,28 @@ describe("filtro por género", () => {
     renderizar("/libros?genero=historia");
     await user.click(screen.getByLabelText("Solo con copias disponibles"));
     expect(await screen.findByText("No hay libros con copias disponibles en el género Historia.")).toBeInTheDocument();
+  });
+
+  it("la búsqueda por autor, sin tildes ni mayúsculas, filtra dentro del género", async () => {
+    const user = userEvent.setup();
+    renderizar("/libros?genero=novela");
+    await screen.findAllByRole("article");
+
+    await user.type(screen.getByLabelText("Buscar por título o autor"), "garcia marquez");
+
+    expect(await screen.findByText(/Mostrando 3 libros de Novela que coinciden con "garcia marquez"\./)).toBeInTheDocument();
+    expect(screen.getAllByRole("article")).toHaveLength(3);
+    expect(screen.queryByRole("heading", { name: "Ficciones" })).not.toBeInTheDocument();
+  });
+
+  it("una búsqueda sin coincidencias muestra un mensaje con el texto buscado", async () => {
+    const user = userEvent.setup();
+    renderizar("/libros?genero=novela");
+    await screen.findAllByRole("article");
+
+    await user.type(screen.getByLabelText("Buscar por título o autor"), "zzzz");
+
+    expect(await screen.findByText('No hay libros que coincidan con "zzzz" en el género Novela.')).toBeInTheDocument();
   });
 
   it("un género en la URL tiene prioridad sobre el guardado en Redux", async () => {

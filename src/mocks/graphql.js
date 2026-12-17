@@ -1,16 +1,26 @@
 import { graphql, HttpResponse } from "msw";
 import { generos, libros, prestamos, usuarios } from "./datos";
 import { simularEscenario } from "./falla";
-import { LIMITE_LIBROS_POR_GENERO, resumenLibro } from "../utils/prestamos";
+import { LIMITE_LIBROS_POR_GENERO, coincideBusqueda, resumenLibro } from "../utils/prestamos";
 
 // API GraphQL simulada con MSW. Responde a las operaciones enviadas por POST /graphql.
 // El esquema completo está en schema.graphql.
 //
-//   query Generos                                                  Géneros disponibles para el filtro
-//   query LibrosPorGenero($genero, $limite, $soloDisponibles)      Libros del género (máximo 10) con copias y usuarios en préstamo
+//   query Generos                                                        Géneros disponibles para el filtro
+//   query LibrosPorGenero($genero, $limite, $soloDisponibles, $busqueda) Libros del género (máximo 10)
+//   query ContarLibros($genero, $soloDisponibles, $busqueda)             Total de libros que cumplen los filtros
 //
-// El filtro de disponibilidad se aplica antes del límite: con "solo disponibles" se listan hasta 10 libros con copias.
+// Los filtros (disponibles y búsqueda) se aplican antes del límite. El total cuenta todos los que coinciden.
 // Un género inexistente responde HTTP 200 con una lista vacía; no es un error de la API.
+
+// Libros del género que cumplen los filtros, antes de aplicar el límite
+function coincidentes({ genero, soloDisponibles = false, busqueda = "" }) {
+  return libros
+    .filter((l) => l.genero === genero)
+    .map((libro) => resumenLibro(libro, prestamos, usuarios))
+    .filter((l) => !soloDisponibles || l.copiasDisponibles > 0)
+    .filter((l) => coincideBusqueda(l, busqueda));
+}
 
 export const handlersGraphql = [
   graphql.query("Generos", async () => {
@@ -28,13 +38,9 @@ export const handlersGraphql = [
     const falla = await simularEscenario();
     if (falla) return falla;
 
-    const { genero, soloDisponibles = false } = variables;
     // El límite nunca supera LIMITE_LIBROS_POR_GENERO, aunque el cliente pida más
     const limite = Math.min(variables.limite ?? LIMITE_LIBROS_POR_GENERO, LIMITE_LIBROS_POR_GENERO);
-    const resultado = libros
-      .filter((l) => l.genero === genero)
-      .map((libro) => resumenLibro(libro, prestamos, usuarios))
-      .filter((l) => !soloDisponibles || l.copiasDisponibles > 0)
+    const resultado = coincidentes(variables)
       .slice(0, limite)
       .map((l) => ({
         __typename: "Libro",
@@ -43,5 +49,12 @@ export const handlersGraphql = [
       }));
 
     return HttpResponse.json({ data: { libros: resultado } });
+  }),
+
+  graphql.query("ContarLibros", async ({ variables }) => {
+    const falla = await simularEscenario();
+    if (falla) return falla;
+
+    return HttpResponse.json({ data: { contarLibros: coincidentes(variables).length } });
   }),
 ];

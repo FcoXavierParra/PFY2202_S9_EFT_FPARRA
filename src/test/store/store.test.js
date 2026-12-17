@@ -1,5 +1,5 @@
 import { crearStore } from "../../store";
-import { elegirGenero, fijarSoloDisponibles } from "../../store/filtrosSlice";
+import { elegirGenero, fijarBusqueda, fijarSoloDisponibles } from "../../store/filtrosSlice";
 import { elegirUsuario, limpiarSeleccion } from "../../store/seleccionSlice";
 
 // Estado de interfaz en Redux: filtros de /libros y usuario seleccionado
@@ -29,9 +29,17 @@ describe("filtro de solo disponibles", () => {
   it("se activa y se desactiva sin afectar el género", () => {
     const tienda = crearStore();
     tienda.dispatch(fijarSoloDisponibles(true));
-    expect(tienda.getState().filtros).toEqual({ genero: "novela", soloDisponibles: true });
+    expect(tienda.getState().filtros).toEqual({ genero: "novela", soloDisponibles: true, busqueda: "" });
     tienda.dispatch(fijarSoloDisponibles(false));
     expect(tienda.getState().filtros.soloDisponibles).toBe(false);
+  });
+});
+
+describe("búsqueda por texto", () => {
+  it("guarda el texto escrito, sin cambiar los otros filtros", () => {
+    const tienda = crearStore();
+    tienda.dispatch(fijarBusqueda("borges"));
+    expect(tienda.getState().filtros).toEqual({ genero: "novela", soloDisponibles: false, busqueda: "borges" });
   });
 });
 

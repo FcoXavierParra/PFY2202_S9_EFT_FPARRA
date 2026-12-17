@@ -5,7 +5,7 @@ and when url "[ 'http://localhost:5173' ]" is responding with HTTP status code 2
 running tests using command "cypress run"
 > biblioteca-pfy2202-s9@1.0.0 dev
 > vite
-  VITE v7.3.8  ready in 549 ms
+  VITE v7.3.8  ready in 522 ms
   ➜  Local:   http://localhost:5173/
   ➜  Network: use --host to expose
 ================================================================================
@@ -24,11 +24,11 @@ Read more about supported browsers: https://on.cypress.io/launching-browsers
 ────────────────────────────────────────────────────────────────────────────────────────────────────
   Running:  01-listado-filtro-y-copias.cy.js                                                (1 of 4)
   Inicio, listado de libros, filtros y copias
-    √ F1: la entrada directa muestra la página de inicio, sin login, y lleva a los libros (2138ms)
-    √ F2: el filtro por género muestra como máximo 10 libros, y solo disponibles descarta los sin copias (2673ms)
-    √ F3: cambiar el género actualiza el listado y la URL, y se mantiene al recargar (2060ms)
-    √ F4: cada libro muestra copias disponibles, prestadas y a quién está prestado (1360ms)
-  4 passing (8s)
+    √ F1: la entrada directa muestra la página de inicio, sin login, y lleva a los libros (12181ms)
+    √ F2: el filtro por género muestra como máximo 10 libros, y solo disponibles descarta los sin copias (2924ms)
+    √ F3: cambiar el género actualiza el listado y la URL, y se mantiene al recargar (2976ms)
+    √ F4: cada libro muestra copias disponibles, prestadas y a quién está prestado (1493ms)
+  4 passing (20s)
   (Results)
   ┌────────────────────────────────────────────────────────────────────────────────────────────────┐
   │ Tests:        4                                                                                │
@@ -38,7 +38,7 @@ Read more about supported browsers: https://on.cypress.io/launching-browsers
   │ Skipped:      0                                                                                │
   │ Screenshots:  4                                                                                │
   │ Video:        false                                                                            │
-  │ Duration:     8 seconds                                                                        │
+  │ Duration:     19 seconds                                                                       │
   │ Spec Ran:     01-listado-filtro-y-copias.cy.js                                                 │
   └────────────────────────────────────────────────────────────────────────────────────────────────┘
   (Screenshots)
@@ -56,10 +56,10 @@ Read more about supported browsers: https://on.cypress.io/launching-browsers
 ────────────────────────────────────────────────────────────────────────────────────────────────────
   Running:  02-usuarios-y-prestamos.cy.js                                                   (2 of 4)
   Usuarios y préstamos
-    √ F5: desde la lista se abre la ficha del usuario con sus préstamos (2442ms)
-    √ F6a: un usuario sin préstamos muestra un mensaje y no una tabla vacía (926ms)
-    √ F6b: un usuario inexistente muestra que no se encontró (1198ms)
-  3 passing (5s)
+    √ F5: desde la lista se abre la ficha del usuario con sus préstamos (11097ms)
+    √ F6a: un usuario sin préstamos muestra un mensaje y no una tabla vacía (1143ms)
+    √ F6b: un usuario inexistente muestra que no se encontró (3698ms)
+  3 passing (17s)
   (Results)
   ┌────────────────────────────────────────────────────────────────────────────────────────────────┐
   │ Tests:        3                                                                                │
@@ -69,7 +69,7 @@ Read more about supported browsers: https://on.cypress.io/launching-browsers
   │ Skipped:      0                                                                                │
   │ Screenshots:  2                                                                                │
   │ Video:        false                                                                            │
-  │ Duration:     4 seconds                                                                        │
+  │ Duration:     16 seconds                                                                       │
   │ Spec Ran:     02-usuarios-y-prestamos.cy.js                                                    │
   └────────────────────────────────────────────────────────────────────────────────────────────────┘
   (Screenshots)
@@ -82,8 +82,8 @@ Read more about supported browsers: https://on.cypress.io/launching-browsers
 ────────────────────────────────────────────────────────────────────────────────────────────────────
   Running:  03-error-servidor-y-reintento.cy.js                                             (3 of 4)
   Recuperación ante un error del servidor
-    √ F7: muestra el aviso de error en el listado y se recupera con Reintentar (6156ms)
-  1 passing (6s)
+    √ F7: muestra el aviso de error en el listado y se recupera con Reintentar (18724ms)
+  1 passing (19s)
   (Results)
   ┌────────────────────────────────────────────────────────────────────────────────────────────────┐
   │ Tests:        1                                                                                │
@@ -93,7 +93,7 @@ Read more about supported browsers: https://on.cypress.io/launching-browsers
   │ Skipped:      0                                                                                │
   │ Screenshots:  2                                                                                │
   │ Video:        false                                                                            │
-  │ Duration:     6 seconds                                                                        │
+  │ Duration:     18 seconds                                                                       │
   │ Spec Ran:     03-error-servidor-y-reintento.cy.js                                              │
   └────────────────────────────────────────────────────────────────────────────────────────────────┘
   (Screenshots)
@@ -106,8 +106,8 @@ Read more about supported browsers: https://on.cypress.io/launching-browsers
 ────────────────────────────────────────────────────────────────────────────────────────────────────
   Running:  04-carga-lenta.cy.js                                                            (4 of 4)
   Carga lenta del servidor
-    √ F8: muestra el estado de carga y después el listado completo (4404ms)
-  1 passing (4s)
+    √ F8: muestra el estado de carga y después el listado completo (11026ms)
+  1 passing (12s)
   (Results)
   ┌────────────────────────────────────────────────────────────────────────────────────────────────┐
   │ Tests:        1                                                                                │
@@ -117,7 +117,7 @@ Read more about supported browsers: https://on.cypress.io/launching-browsers
   │ Skipped:      0                                                                                │
   │ Screenshots:  1                                                                                │
   │ Video:        false                                                                            │
-  │ Duration:     4 seconds                                                                        │
+  │ Duration:     11 seconds                                                                       │
   │ Spec Ran:     04-carga-lenta.cy.js                                                             │
   └────────────────────────────────────────────────────────────────────────────────────────────────┘
   (Screenshots)
@@ -127,12 +127,12 @@ Read more about supported browsers: https://on.cypress.io/launching-browsers
   (Run Finished)
        Spec                                              Tests  Passing  Failing  Pending  Skipped  
   ┌────────────────────────────────────────────────────────────────────────────────────────────────┐
-  │ ✔  01-listado-filtro-y-copias.cy.js         00:08        4        4        -        -        - │
+  │ ✔  01-listado-filtro-y-copias.cy.js         00:19        4        4        -        -        - │
   ├────────────────────────────────────────────────────────────────────────────────────────────────┤
-  │ ✔  02-usuarios-y-prestamos.cy.js            00:04        3        3        -        -        - │
+  │ ✔  02-usuarios-y-prestamos.cy.js            00:16        3        3        -        -        - │
   ├────────────────────────────────────────────────────────────────────────────────────────────────┤
-  │ ✔  03-error-servidor-y-reintento.cy.js      00:06        1        1        -        -        - │
+  │ ✔  03-error-servidor-y-reintento.cy.js      00:18        1        1        -        -        - │
   ├────────────────────────────────────────────────────────────────────────────────────────────────┤
-  │ ✔  04-carga-lenta.cy.js                     00:04        1        1        -        -        - │
+  │ ✔  04-carga-lenta.cy.js                     00:11        1        1        -        -        - │
   └────────────────────────────────────────────────────────────────────────────────────────────────┘
-    ✔  All specs passed!                        00:23        9        9        -        -        -  
+    ✔  All specs passed!                        01:06        9        9        -        -        -  

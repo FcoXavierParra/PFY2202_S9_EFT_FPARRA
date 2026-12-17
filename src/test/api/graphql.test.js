@@ -1,7 +1,7 @@
 import { graphql, HttpResponse } from "msw";
 import { servidor } from "../setup";
 import { clienteGraphQL } from "../../api/graphql/apolloClient";
-import { GENEROS, LIBROS_POR_GENERO } from "../../api/graphql/consultas";
+import { CONTAR_LIBROS, GENEROS, LIBROS_POR_GENERO } from "../../api/graphql/consultas";
 import { LIMITE_LIBROS_POR_GENERO } from "../../utils/prestamos";
 
 // Pruebas de la API GraphQL mock: géneros, libros por género con copias y usuarios en préstamo
@@ -72,5 +72,27 @@ describe("filtro de solo disponibles", () => {
     expect(data.libros.map((l) => l.id)).not.toContain("n06");
     expect(data.libros).toHaveLength(10);
     expect(data.libros.every((l) => l.copiasDisponibles > 0)).toBe(true);
+  });
+});
+
+describe("búsqueda y total", () => {
+  it("el total cuenta todos los libros que coinciden, aunque la lista se limite a 10", async () => {
+    const { data } = await clienteGraphQL.query({
+      query: LIBROS_POR_GENERO,
+      variables: { genero: "novela", limite: 10 },
+      fetchPolicy: "no-cache",
+    });
+    expect(data.libros).toHaveLength(10);
+    const { data: conteo } = await clienteGraphQL.query({ query: CONTAR_LIBROS, variables: { genero: "novela" }, fetchPolicy: "no-cache" });
+    expect(conteo.contarLibros).toBe(12);
+  });
+
+  it("busca por autor sin distinguir tildes ni mayúsculas, y el total respeta la búsqueda", async () => {
+    const { data } = await clienteGraphQL.query({
+      query: CONTAR_LIBROS,
+      variables: { genero: "novela", busqueda: "GARCIA" },
+      fetchPolicy: "no-cache",
+    });
+    expect(data.contarLibros).toBe(3);
   });
 });

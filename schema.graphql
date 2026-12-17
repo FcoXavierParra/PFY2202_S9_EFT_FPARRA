@@ -4,8 +4,11 @@ type Query {
   # Géneros disponibles para el filtro de /libros
   generos: [Genero!]!
   # Libros de un género con copias prestadas y disponibles. limite nunca supera 10 (regla de negocio).
-  # soloDisponibles descarta los libros sin copias disponibles antes de aplicar el límite.
-  libros(genero: ID!, limite: Int = 10, soloDisponibles: Boolean = false): [Libro!]!
+  # soloDisponibles descarta los libros sin copias disponibles. busqueda filtra por título o autor (sin tildes ni mayúsculas).
+  # Los filtros se aplican antes del límite.
+  libros(genero: ID!, limite: Int = 10, soloDisponibles: Boolean = false, busqueda: String): [Libro!]!
+  # Cantidad total de libros que cumplen los mismos filtros, sin límite. Permite mostrar "10 de 12".
+  contarLibros(genero: ID!, soloDisponibles: Boolean = false, busqueda: String): Int!
 }
 
 type Genero {
@@ -30,3 +33,52 @@ type Usuario {
   id: ID!
   nombre: String!
 }
+' && cat > src/mocks/graphql.js <<'EOF'
+import { graphql, HttpResponse } from "msw";
+import { generos, libros, prestamos, usuarios } from "./datos";
+import { simularEscenario } from "./falla";
+import { LIMITE_LIBROS_POR_GENERO, coincideBusqueda, resumenLibro } from "../utils/prestamos";
+
+// API GraphQL simulada con MSW. Responde a las operaciones enviadas por POST /graphql.
+// El esquema completo está en schema.graphql.
+//
+//   query Generos                                                        Géneros disponibles para el filtro
+//   query LibrosPorGenero($genero, $limite, $soloDisponibles, $busqueda) Libros del género (máximo 10) y su total
+//
+// Los filtros (disponibles y búsqueda) se aplican antes del límite. El total cuenta todos los que coinciden.
+// Un género inexistente responde HTTP 200 con una lista vacía; no es un error de la API.
+
+export const handlersGraphql = [
+  graphql.query("Generos", async () => {
+    const falla = await simularEscenario();
+    if (falla) return falla;
+
+    return HttpResponse.json({
+      data: {
+        generos: Object.entries(generos).map(([id, nombre]) => ({ __typename: "Genero", id, nombre })),
+      },
+    });
+  }),
+
+  graphql.query("LibrosPorGenero", async ({ variables }) => {
+    const falla = await simularEscenario();
+    if (falla) return falla;
+
+    const { genero, soloDisponibles = false, busqueda = "" } = variables;
+    // El límite nunca supera LIMITE_LIBROS_POR_GENERO, aunque el cliente pida más
+    const limite = Math.min(variables.limite ?? LIMITE_LIBROS_POR_GENERO, LIMITE_LIBROS_POR_GENERO);
+    const coincidentes = libros
+      .filter((l) => l.genero === genero)
+      .map((libro) => resumenLibro(libro, prestamos, usuarios))
+      .filter((l) => !soloDisponibles || l.copiasDisponibles > 0)
+      .filter((l) => coincideBusqueda(l, busqueda));
+
+    const resultado = coincidentes.slice(0, limite).map((l) => ({
+      __typename: "Libro",
+      ...l,
+      usuariosConPrestamo: l.usuariosConPrestamo.map((u) => ({ __typename: "Usuario", ...u })),
+    }));
+
+    return HttpResponse.json({ data: { libros: resultado, total: coincidentes.length } });
+  }),
+];

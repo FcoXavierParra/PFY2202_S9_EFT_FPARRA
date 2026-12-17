@@ -30,6 +30,16 @@ export function resumenLibro(libro, prestamos, usuarios) {
   };
 }
 
+// Búsqueda de texto en título o autor: no distingue mayúsculas ni tildes. Texto vacío coincide con todo.
+const normalizarTexto = (texto) =>
+  texto.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
+
+export function coincideBusqueda(libro, texto = "") {
+  const consulta = normalizarTexto(texto);
+  if (!consulta) return true;
+  return normalizarTexto(libro.titulo).includes(consulta) || normalizarTexto(libro.autor).includes(consulta);
+}
+
 // Préstamos de un usuario, con los datos del libro. Incluye los devueltos y los que siguen en curso.
 export function prestamosDeUsuario(usuarioId, prestamos, libros) {
   return prestamos

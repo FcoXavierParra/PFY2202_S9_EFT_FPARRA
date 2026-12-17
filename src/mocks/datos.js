@@ -53,4 +53,6 @@ export const prestamos = [
   { id: "p09", usuarioId: "u5", libroId: "c03", fechaPrestamo: "2026-11-25", fechaDevolucion: null },
   { id: "p10", usuarioId: "u6", libroId: "h01", fechaPrestamo: "2026-12-09", fechaDevolucion: null },
   { id: "p11", usuarioId: "u3", libroId: "n06", fechaPrestamo: "2026-12-10", fechaDevolucion: null }, // Ficciones sin copias disponibles
+  { id: "p12", usuarioId: "u4", libroId: "c02", fechaPrestamo: "2026-12-11", fechaDevolucion: null }, // Una breve historia del tiempo sin copias disponibles
+  { id: "p13", usuarioId: "u5", libroId: "h02", fechaPrestamo: "2026-12-12", fechaDevolucion: null }, // Guns, gérmenes y acero sin copias disponibles
 ];

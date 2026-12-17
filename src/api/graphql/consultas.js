@@ -11,9 +11,10 @@ export const GENEROS = gql`
   }
 `;
 
+// Libros del género (máximo 10) que cumplen los filtros
 export const LIBROS_POR_GENERO = gql`
-  query LibrosPorGenero($genero: ID!, $limite: Int, $soloDisponibles: Boolean) {
-    libros(genero: $genero, limite: $limite, soloDisponibles: $soloDisponibles) {
+  query LibrosPorGenero($genero: ID!, $limite: Int, $soloDisponibles: Boolean, $busqueda: String) {
+    libros(genero: $genero, limite: $limite, soloDisponibles: $soloDisponibles, busqueda: $busqueda) {
       id
       titulo
       autor
@@ -26,5 +27,12 @@ export const LIBROS_POR_GENERO = gql`
         nombre
       }
     }
+  }
+`;
+
+// Total de libros que cumplen los mismos filtros, sin el límite de 10
+export const CONTAR_LIBROS = gql`
+  query ContarLibros($genero: ID!, $soloDisponibles: Boolean, $busqueda: String) {
+    contarLibros(genero: $genero, soloDisponibles: $soloDisponibles, busqueda: $busqueda)
   }
 `;
