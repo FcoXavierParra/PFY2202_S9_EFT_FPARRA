@@ -1,5 +1,5 @@
 import React from "react";
-import { render, screen, within } from "@testing-library/react";
+import { render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { MemoryRouter, Route, Routes, useLocation } from "react-router";
 import { graphql, HttpResponse } from "msw";
@@ -92,8 +92,9 @@ describe("filtro por género", () => {
 
     await user.click(screen.getByLabelText("Solo con copias disponibles"));
 
+    // La lista nueva llega por GraphQL después del clic: se espera a que reemplace a la anterior
+    await waitFor(() => expect(screen.queryByRole("heading", { name: "Ficciones" })).not.toBeInTheDocument());
     expect(await screen.findByText("Mostrando 10 libros de Novela con copias disponibles.")).toBeInTheDocument();
-    expect(screen.queryByRole("heading", { name: "Ficciones" })).not.toBeInTheDocument();
     expect(screen.getAllByRole("article")).toHaveLength(10);
     expect(tienda.getState().filtros.soloDisponibles).toBe(true);
   });
