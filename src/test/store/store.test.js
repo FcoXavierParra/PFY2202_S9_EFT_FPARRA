@@ -29,7 +29,7 @@ describe("filtro de solo disponibles", () => {
   it("se activa y se desactiva sin afectar el género", () => {
     const tienda = crearStore();
     tienda.dispatch(fijarSoloDisponibles(true));
-    expect(tienda.getState().filtros).toEqual({ genero: "novela", soloDisponibles: true, busqueda: "" });
+    expect(tienda.getState().filtros).toEqual({ genero: "novela", soloDisponibles: true, busqueda: "", pagina: 1 });
     tienda.dispatch(fijarSoloDisponibles(false));
     expect(tienda.getState().filtros.soloDisponibles).toBe(false);
   });
@@ -39,7 +39,7 @@ describe("búsqueda por texto", () => {
   it("guarda el texto escrito, sin cambiar los otros filtros", () => {
     const tienda = crearStore();
     tienda.dispatch(fijarBusqueda("borges"));
-    expect(tienda.getState().filtros).toEqual({ genero: "novela", soloDisponibles: false, busqueda: "borges" });
+    expect(tienda.getState().filtros).toEqual({ genero: "novela", soloDisponibles: false, busqueda: "borges", pagina: 1 });
   });
 });
 

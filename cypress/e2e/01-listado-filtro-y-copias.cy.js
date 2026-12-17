@@ -16,12 +16,17 @@ describe("Inicio, listado de libros, filtros y copias", () => {
   it("F2: el filtro por género muestra como máximo 10 libros, y solo disponibles descarta los sin copias", () => {
     cy.visitarConEscenario("/libros?genero=novela");
     cy.get("article").should("have.length", 10);
-    cy.contains("Mostrando 10 de 12 libros de Novela.").should("be.visible");
+    cy.contains("Mostrando 1–10 de 12 libros de Novela.").should("be.visible");
+    cy.contains("Página 1 de 2").should("be.visible");
     cy.contains("h3", "Ficciones").should("be.visible");
     cy.screenshot("F2-filtro-novela-maximo-10");
 
+    cy.contains("button", "Siguiente →").click();
+    cy.contains("Mostrando 11–12 de 12 libros de Novela.").should("be.visible");
+    cy.get("article").should("have.length", 2);
+
     cy.get("#filtro-disponibles").check();
-    cy.contains("Mostrando 10 de 11 libros de Novela con copias disponibles.").should("be.visible");
+    cy.contains("Mostrando 1–10 de 11 libros de Novela con copias disponibles.").should("be.visible");
     cy.contains("h3", "Ficciones").should("not.exist");
     cy.screenshot("F2b-solo-disponibles");
   });
@@ -29,7 +34,8 @@ describe("Inicio, listado de libros, filtros y copias", () => {
   it("F3: cambiar el género actualiza el listado y la URL, y se mantiene al recargar", () => {
     cy.visitarConEscenario("/libros?genero=novela");
     cy.get("#filtro-genero").select("ciencia");
-    cy.get("article").should("have.length", 3);
+    cy.get("article").should("have.length", 10);
+    cy.contains("Mostrando 1–10 de 12 libros de Ciencia.").should("be.visible");
     cy.location("search").should("eq", "?genero=ciencia");
 
     cy.get("#busqueda-libros").type("cosmos");

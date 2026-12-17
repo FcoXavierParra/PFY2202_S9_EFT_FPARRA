@@ -20,7 +20,7 @@ Aplicación de biblioteca para consultar los libros por género (con copias pres
 
 ## Reglas de negocio
 
-- Máximo 10 libros por género (el servidor mock nunca entrega más).
+- Máximo 10 libros por página. Si un género tiene más, la lista se reparte en páginas con botones Anterior y Siguiente. El límite de 10 permite comprobar que los filtros actúan sobre todo el catálogo, y la paginación permite ver el resto.
 - Filtro "Solo con copias disponibles": descarta los libros sin copias antes de aplicar el límite de 10.
 - Búsqueda por título o autor dentro del género, sin distinguir mayúsculas ni tildes. Muestra hasta 10 resultados y el total ("Mostrando 10 de 12 libros").
 - Copias disponibles = copias totales − copias en préstamo sin devolver. Nunca es negativo.
@@ -33,7 +33,7 @@ Se definieron 8 flujos del caso. Cypress cubre los 8 (objetivo de la propuesta: 
 | # | Flujo | Spec |
 |---|---|---|
 | F1 | Entrada directa muestra la página de inicio, sin login, con accesos a libros y usuarios | 01-listado-filtro-y-copias |
-| F2 | Filtro por género muestra máximo 10 libros; "solo disponibles" descarta los libros sin copias y se muestra el total | 01-listado-filtro-y-copias |
+| F2 | Filtro por género muestra 10 libros por página con paginación; "solo disponibles" descarta los libros sin copias y se muestra el total | 01-listado-filtro-y-copias |
 | F3 | El género se refleja en la URL y se mantiene al recargar; la búsqueda por texto filtra dentro del género | 01-listado-filtro-y-copias |
 | F4 | Cada libro muestra copias disponibles, prestadas y usuarios con préstamo | 01-listado-filtro-y-copias |
 | F5 | La ficha de usuario muestra sus préstamos y fechas | 02-usuarios-y-prestamos |
@@ -47,8 +47,8 @@ Cobertura E2E: **8 de 8 flujos (100 %)**, por encima del 50 % pedido.
 
 | Verificación | Resultado |
 |---|---|
-| Pruebas unitarias y de integración (Jest) | 19 suites, 125 pruebas, todas pasan |
-| Cobertura Jest (sentencias / ramas / funciones / líneas) | 98,59 % / 93,05 % / 98,50 % / 99,00 % (umbral del proyecto: 80 %) |
+| Pruebas unitarias y de integración (Jest) | 19 suites, 126 pruebas, todas pasan |
+| Cobertura Jest (sentencias / ramas / funciones / líneas) | 98,36 % / 92,85 % / 97,82 % / 98,72 % (umbral del proyecto: 80 %) |
 | E2E (Cypress) | 4 archivos, 9 pruebas, todas pasan |
 | ESLint | Sin errores |
 

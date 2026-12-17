@@ -11,10 +11,10 @@ export const GENEROS = gql`
   }
 `;
 
-// Libros del género (máximo 10) que cumplen los filtros
+// Una página de libros (máximo 10) que cumple los filtros
 export const LIBROS_POR_GENERO = gql`
-  query LibrosPorGenero($genero: ID!, $limite: Int, $soloDisponibles: Boolean, $busqueda: String) {
-    libros(genero: $genero, limite: $limite, soloDisponibles: $soloDisponibles, busqueda: $busqueda) {
+  query LibrosPorGenero($genero: ID!, $pagina: Int, $limite: Int, $soloDisponibles: Boolean, $busqueda: String) {
+    libros(genero: $genero, pagina: $pagina, limite: $limite, soloDisponibles: $soloDisponibles, busqueda: $busqueda) {
       id
       titulo
       autor

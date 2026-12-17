@@ -6,14 +6,14 @@ import { LIMITE_LIBROS_POR_GENERO, coincideBusqueda, resumenLibro } from "../uti
 // API GraphQL simulada con MSW. Responde a las operaciones enviadas por POST /graphql.
 // El esquema completo está en schema.graphql.
 //
-//   query Generos                                                        Géneros disponibles para el filtro
-//   query LibrosPorGenero($genero, $limite, $soloDisponibles, $busqueda) Libros del género (máximo 10)
-//   query ContarLibros($genero, $soloDisponibles, $busqueda)             Total de libros que cumplen los filtros
+//   query Generos                                                 Géneros disponibles para el filtro
+//   query LibrosPorGenero($genero, $pagina, $limite, filtros...)  Una página de libros (máximo 10 por página)
+//   query ContarLibros($genero, filtros...)                       Total de libros que cumplen los filtros
 //
-// Los filtros (disponibles y búsqueda) se aplican antes del límite. El total cuenta todos los que coinciden.
-// Un género inexistente responde HTTP 200 con una lista vacía; no es un error de la API.
+// Los filtros (disponibles y búsqueda) se aplican antes de paginar. Un género inexistente responde
+// HTTP 200 con una lista vacía; no es un error de la API.
 
-// Libros del género que cumplen los filtros, antes de aplicar el límite
+// Libros del género que cumplen los filtros, antes de paginar
 function coincidentes({ genero, soloDisponibles = false, busqueda = "" }) {
   return libros
     .filter((l) => l.genero === genero)
@@ -38,10 +38,11 @@ export const handlersGraphql = [
     const falla = await simularEscenario();
     if (falla) return falla;
 
-    // El límite nunca supera LIMITE_LIBROS_POR_GENERO, aunque el cliente pida más
+    // El tamaño de página nunca supera LIMITE_LIBROS_POR_GENERO, aunque el cliente pida más
     const limite = Math.min(variables.limite ?? LIMITE_LIBROS_POR_GENERO, LIMITE_LIBROS_POR_GENERO);
+    const pagina = Math.max(1, variables.pagina ?? 1);
     const resultado = coincidentes(variables)
-      .slice(0, limite)
+      .slice((pagina - 1) * limite, pagina * limite)
       .map((l) => ({
         __typename: "Libro",
         ...l,

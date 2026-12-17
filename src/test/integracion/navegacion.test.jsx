@@ -66,7 +66,7 @@ describe("filtro por género", () => {
     renderizar("/libros?genero=novela");
     const lista = await screen.findAllByRole("article");
     expect(lista).toHaveLength(10);
-    expect(screen.getByText("Mostrando 10 de 12 libros de Novela.")).toBeInTheDocument();
+    expect(screen.getByText("Mostrando 1–10 de 12 libros de Novela.")).toBeInTheDocument();
   });
 
   it("al cambiar el género se actualiza la URL, el listado y el estado Redux", async () => {
@@ -78,7 +78,7 @@ describe("filtro por género", () => {
     await user.selectOptions(screen.getByLabelText("Género"), "ciencia");
 
     expect(await screen.findByRole("heading", { name: "Cosmos" })).toBeInTheDocument();
-    expect(screen.getAllByRole("article")).toHaveLength(3);
+    expect(screen.getAllByRole("article")).toHaveLength(10);
     expect(screen.getByTestId("ubicacion")).toHaveTextContent("?genero=ciencia");
     expect(tienda.getState().filtros.genero).toBe("ciencia");
   });
@@ -94,7 +94,7 @@ describe("filtro por género", () => {
 
     // La lista nueva llega por GraphQL después del clic: se espera a que reemplace a la anterior
     await waitFor(() => expect(screen.queryByRole("heading", { name: "Ficciones" })).not.toBeInTheDocument());
-    expect(await screen.findByText("Mostrando 10 de 11 libros de Novela con copias disponibles.")).toBeInTheDocument();
+    expect(await screen.findByText("Mostrando 1–10 de 11 libros de Novela con copias disponibles.")).toBeInTheDocument();
     expect(screen.getAllByRole("article")).toHaveLength(10);
     expect(tienda.getState().filtros.soloDisponibles).toBe(true);
   });
@@ -107,6 +107,19 @@ describe("filtro por género", () => {
     renderizar("/libros?genero=historia");
     await user.click(screen.getByLabelText("Solo con copias disponibles"));
     expect(await screen.findByText("No hay libros con copias disponibles en el género Historia.")).toBeInTheDocument();
+  });
+
+  it("el botón Siguiente muestra la segunda página, con los libros 11 y 12", async () => {
+    const user = userEvent.setup();
+    renderizar("/libros?genero=novela");
+    await screen.findAllByRole("article");
+
+    await user.click(screen.getByRole("button", { name: "Siguiente →" }));
+
+    expect(await screen.findByText("Mostrando 11–12 de 12 libros de Novela.")).toBeInTheDocument();
+    expect(screen.getByText("Página 2 de 2")).toBeInTheDocument();
+    expect(screen.getAllByRole("article")).toHaveLength(2);
+    expect(screen.getByRole("button", { name: "Siguiente →" })).toBeDisabled();
   });
 
   it("la búsqueda por autor, sin tildes ni mayúsculas, filtra dentro del género", async () => {
